@@ -1,34 +1,245 @@
-/* Feuille de style de départ : le projet évalue React, pas le CSS.
-   Tu peux l'utiliser telle quelle, la modifier, ou demander à une IA de réécrire tout le CSS
-   et de placer les classes (className) dans ton JSX : c'est la seule aide complète autorisée. */
 :root {
-  --fond: #f7f8fa;
-  --texte: #1f1f1f;
-  --discret: #666666;
-  --accent: #0b6e4f;
-  --bord: #dddddd;
-  --erreur: #b3261e;
+  --primaire: #0f766e;
+  --primaire-fonce: #115e59;
+  --fond: #f8fafc;
+  --carte: #ffffff;
+  --texte: #1e293b;
+  --texte-secondaire: #64748b;
+  --bordure: #e2e8f0;
+  --erreur: #dc2626;
+  --favori: #d97706;
 }
-* { box-sizing: border-box; }
-body {
+
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: system-ui, Arial, sans-serif;
-  background: var(--fond);
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--fond);
   color: var(--texte);
   line-height: 1.6;
 }
-.conteneur { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
-.barre-nav { background: #fff; border-bottom: 1px solid var(--bord); }
-.barre-nav .conteneur { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
-.barre-nav a { color: var(--texte); text-decoration: none; padding: .25rem 0; }
-.barre-nav a.active { color: var(--accent); border-bottom: 2px solid var(--accent); font-weight: 600; }
-.grille { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.carte { background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 1rem; }
-.carte h3 { margin-top: 0; text-transform: capitalize; }
-.bouton { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: .5rem .9rem; cursor: pointer; }
-.bouton.secondaire { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
-.champ { display: block; width: 100%; padding: .5rem; margin: .25rem 0 .75rem; border: 1px solid var(--bord); border-radius: 6px; font: inherit; }
-.etat-chargement { color: var(--discret); font-style: italic; }
-.etat-erreur { color: var(--erreur); border: 1px solid var(--erreur); border-radius: 6px; padding: .75rem; }
-.message-erreur { color: var(--erreur); font-size: .9rem; margin: -.5rem 0 .75rem; }
-.discret { color: var(--discret); font-size: .9rem; }
+
+a {
+  color: var(--primaire);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navigation */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo-lien {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 36px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--texte-secondaire);
+  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.nav-links a.active {
+  color: var(--primaire);
+  background-color: #f0fdfa;
+  font-weight: 600;
+}
+
+/* Contenu principal */
+.contenu-principal {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 1.5rem 0 1rem;
+}
+
+/* Grille d'articles et auteurs */
+.liste-articles,
+.liste-auteurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.article-card,
+.auteur-card,
+.fiche-auteur,
+.article-detail {
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.article-card h3 a {
+  color: var(--texte);
+}
+
+.article-card h3 a:hover {
+  color: var(--primaire);
+}
+
+.article-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--bordure);
+}
+
+/* Boutons */
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--primaire);
+  background-color: var(--primaire);
+  color: #ffffff;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+button:hover {
+  background-color: var(--primaire-fonce);
+}
+
+.btn-favori {
+  background-color: transparent;
+  color: var(--texte);
+  border-color: var(--bordure);
+}
+
+.btn-favori:hover {
+  background-color: #f1f5f9;
+}
+
+.btn-favori.actif {
+  background-color: #fef3c7;
+  border-color: var(--favori);
+  color: #92400e;
+}
+
+/* Recherche & Formulaires */
+.barre-recherche {
+  margin: 1rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: var(--carte);
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--primaire);
+  border-color: transparent;
+}
+
+.commentaire-form {
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.liste-commentaires {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.commentaire-item {
+  background-color: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* États */
+.etat-chargement {
+  padding: 1rem;
+  color: var(--primaire);
+  font-weight: 500;
+}
+
+.etat-erreur,
+.erreur-formulaire {
+  padding: 0.75rem 1rem;
+  background-color: #fef2f2;
+  color: var(--erreur);
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+.article-corps {
+  white-space: pre-line;
+  margin-top: 1rem;
+}
